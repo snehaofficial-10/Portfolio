@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!--
+  home.html — main portfolio page.
+  Sections: Hero, About, Projects, Skills, Achievements & Education, Contact.
+  Styles: css/styles.css · Tailwind colors: js/tailwind-config.js · Behavior: js/main.js
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sneha Pandey — Portfolio</title>
+  <meta name="description" content="Sneha Pandey — Data Science Intern at Net Tech India and third-year B.Sc. IT student in Mumbai. Aspiring Data Scientist, AI Engineer and Software Engineer working with Python, SQL, Pandas and data analytics.">
+  <meta name="theme-color" content="#0B0713">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sneha Pandey — Portfolio">
+  <meta property="og:description" content="Data Science Intern at Net Tech India · Aspiring Data Scientist, AI Engineer &amp; Software Engineer">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-ground text-on-surface font-sans antialiased selection:bg-accent/30 selection:text-on-surface">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="page-enter relative full-screen w-full overflow-x-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[720px] violet-hero-aura"></div>
+
+    <!-- Top navigation -->
+    <header class="relative z-20 border-b border-accent-soft/10">
+      <div class="mx-auto max-w-6xl px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="#home" class="tap inline-flex items-center font-display text-xl sm:text-2xl tracking-tight text-on-surface uppercase whitespace-nowrap">
+          Sneha Pandey
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="#home" data-nav="home" class="tap inline-flex items-center text-on-surface hover:text-on-surface transition-colors">Home</a>
+          <a href="#about" data-nav="about" class="tap inline-flex items-center text-on-surface-muted hover:text-on-surface transition-colors">About</a>
+          <a href="#projects" data-nav="projects" class="tap inline-flex items-center text-on-surface-muted hover:text-on-surface transition-colors">Projects</a>
+          <a href="#skills" data-nav="skills" class="tap inline-flex items-center text-on-surface-muted hover:text-on-surface transition-colors">Skills</a>
+          <a href="#achievements" data-nav="achievements" class="tap inline-flex items-center text-on-surface-muted hover:text-on-surface transition-colors">Achievements</a>
+          <a href="#contact" data-nav="contact" class="tap inline-flex items-center text-on-surface-muted hover:text-on-surface transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="assets/resume/Sneha_Pandey_Resume.pdf" download class="tap hidden sm:inline-flex items-center gap-2 rounded-full border border-accent-soft/30 bg-surface-elevated/80 px-4 py-2 text-xs font-semibold tracking-wide text-on-surface hover:border-accent transition-colors whitespace-nowrap">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-accent-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Resume</span>
+          </a>
+          <button id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+                  class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-accent-soft/20 bg-surface text-on-surface hover:border-accent-soft/50 transition-colors">
+            <svg id="icon-open" aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+            <svg id="icon-close" aria-hidden="true" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu (phones) -->
+      <div id="mobile-menu" class="mobile-menu md:hidden border-t border-accent-soft/10 bg-ground/95">
+        <div>
+          <nav aria-label="Mobile" class="mx-auto max-w-6xl px-6 py-3 flex flex-col">
+          <a href="#home" data-nav="home" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">Home</a>
+          <a href="#about" data-nav="about" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">About</a>
+          <a href="#projects" data-nav="projects" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">Projects</a>
+          <a href="#skills" data-nav="skills" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">Skills</a>
+          <a href="#achievements" data-nav="achievements" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">Achievements</a>
+          <a href="#contact" data-nav="contact" tabindex="-1" class="tap flex items-center rounded-lg px-3 py-3 text-base font-medium text-on-surface-muted hover:text-on-surface transition-colors">Contact</a>
+            <a href="assets/resume/Sneha_Pandey_Resume.pdf" download tabindex="-1" class="tap mt-2 mb-2 inline-flex items-center justify-center gap-2 rounded-full border border-accent-soft/30 bg-surface-elevated/80 px-4 py-3 text-sm font-semibold text-on-surface hover:border-accent transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4 text-accent-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download Resume</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+    <!-- Hero -->
+    <section id="home" aria-labelledby="hero-title" class="relative z-10 mx-auto max-w-6xl px-6 lg:px-8 pt-16 pb-24 lg:pt-24 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <span class="font-mono text-sm tracking-wide text-accent-soft">Hello, I&#39;m</span>
+          <h1 id="hero-title" class="mt-3 font-display text-6xl sm:text-7xl font-normal tracking-tight text-on-surface leading-none">
+            Sneha Pandey
+          </h1>
+          <p class="mt-4 text-lg sm:text-xl lg:text-2xl font-medium text-accent-soft/95 max-w-xl">
+            Data Science Intern at Net Tech India | Aspiring Data Scientist, AI Engineer &amp; Software Engineer | Python | SQL | Pandas | Data Analytics
+          </p>
+          <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-on-surface-muted text-pretty">
+            I build AI-enabled apps and turn raw data into clear insights.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ground hover:bg-accent-soft transition-colors">
+              View My Projects
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center rounded-full border border-accent-soft/25 bg-surface px-6 py-3 text-sm font-semibold text-on-surface hover:border-accent-soft/60 transition-colors">
+              Let&#39;s Connect
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-4">
+            <a href="https://www.linkedin.com/in/sneha-pandey-532206393" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" class="tap inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent-soft/15 bg-surface text-on-surface-muted hover:text-on-surface hover:border-accent-soft/40 transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            </a>
+            <a href="https://github.com/snehaofficial-10" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" class="tap inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent-soft/15 bg-surface text-on-surface-muted hover:text-on-surface hover:border-accent-soft/40 transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
+            </a>
+            <a href="assets/resume/Sneha_Pandey_Resume.pdf" download aria-label="Download resume (PDF)" class="tap inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent-soft/15 bg-surface text-on-surface-muted hover:text-on-surface hover:border-accent-soft/40 transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Circular portrait -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative flex items-center justify-center">
+            <svg aria-hidden="true" class="pointer-events-none absolute w-[380px] h-[380px] max-w-none opacity-35 orbit-spin" viewBox="0 0 380 380" fill="none">
+              <circle cx="190" cy="190" r="182" stroke="#9D6BFF" stroke-width="0.75" stroke-dasharray="4 8"></circle>
+            </svg>
+            <div class="portrait-float relative p-3 rounded-full border border-accent-soft/20 bg-surface/50">
+              <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden portrait-glow-lg bg-surface">
+                <img src="assets/images/sneha-pandey.webp" width="800" height="800" alt="Portrait of Sneha Pandey" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title" data-reveal class="mx-auto max-w-6xl px-6 lg:px-8 py-20 border-t border-accent-soft/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 id="about-title" class="font-display text-3xl sm:text-4xl text-on-surface">About Me</h2>
+        </div>
+        <div class="lg:col-span-8 space-y-4 text-base leading-relaxed text-on-surface-muted max-w-prose">
+          <p class="text-on-surface/90 text-lg">
+            I&#39;m a third-year B.Sc. IT student in Mumbai with a strong Python foundation.
+          </p>
+          <p>
+            I&#39;ve built an AI study assistant with FastAPI and the Gemini API, and analysed real datasets with Pandas and Seaborn. I&#39;m looking for Python, data analyst or backend internships.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title" class="mx-auto max-w-6xl px-6 lg:px-8 py-20 border-t border-accent-soft/10">
+      <div class="flex items-center justify-between mb-12">
+        <h2 id="projects-title" class="font-display text-3xl sm:text-4xl text-on-surface">Selected Projects</h2>
+        <span class="font-mono text-xs text-on-surface-muted">03 Featured</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <!-- Featured -->
+        <article data-reveal class="md:col-span-2 rounded-2xl border border-accent-soft/20 bg-surface p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-accent-soft">Featured · Team Project · Generative AI</span>
+            <h3 class="font-display text-3xl text-on-surface">SakshamAI</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-on-surface-muted">
+              An AI-powered assistive learning platform built by a team of four. I developed Python components for the core Gemini AI system, using prompt engineering and source-document validation to reduce hallucinations and keep answers reliable.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-accent-soft bg-surface-elevated px-2.5 py-1 rounded-md">Python</span>
+              <span class="font-mono text-xs text-accent-soft bg-surface-elevated px-2.5 py-1 rounded-md">FastAPI</span>
+              <span class="font-mono text-xs text-accent-soft bg-surface-elevated px-2.5 py-1 rounded-md">Gemini API</span>
+              <span class="font-mono text-xs text-accent-soft bg-surface-elevated px-2.5 py-1 rounded-md">Prompt Engineering</span>
+              <span class="font-mono text-xs text-accent-soft bg-surface-elevated px-2.5 py-1 rounded-md">Git</span>
+            </div>
+          </div>
+          <!-- Add a "Case Study" / "View on GitHub" button here when you have the link (see README) -->
+        </article>
+
+        <article data-reveal class="rounded-2xl border border-accent-soft/12 bg-surface p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-on-surface-muted">Data Analysis</span>
+            <h3 class="font-display text-2xl text-on-surface">Netflix Data Analysis</h3>
+            <p class="text-sm leading-relaxed text-on-surface-muted">
+              Cleaned the Netflix titles dataset with Pandas and explored content type, genre, country, release year and rating to surface catalogue trends. Communicated the findings with Matplotlib and Seaborn visualizations.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">Pandas</span>
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">NumPy</span>
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">Seaborn</span>
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">Matplotlib</span>
+          </div>
+        </article>
+
+        <article data-reveal class="rounded-2xl border border-accent-soft/12 bg-surface p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-on-surface-muted">Data Analysis</span>
+            <h3 class="font-display text-2xl text-on-surface">Sales Data Analysis</h3>
+            <p class="text-sm leading-relaxed text-on-surface-muted">
+              Prepared and cleaned raw sales data, then analysed it by product, category, region and time period to find top performers and sales trends. Visualized the results with Matplotlib charts.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">Pandas</span>
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">NumPy</span>
+              <span class="font-mono text-xs text-on-surface-muted bg-surface-elevated px-2.5 py-1 rounded-md">Matplotlib</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title" data-reveal class="mx-auto max-w-6xl px-6 lg:px-8 py-20 border-t border-accent-soft/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 id="skills-title" class="font-display text-3xl sm:text-4xl text-on-surface">Technical Skills</h2>
+        </div>
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Programming Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Python</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Java</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">SQL</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">JavaScript (Basic)</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">HTML</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">CSS</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Data Analysis</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Pandas</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">NumPy</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Matplotlib</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Seaborn</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Data Cleaning</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">EDA</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Data Visualization</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Backend, APIs &amp; AI</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">FastAPI</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">REST APIs (Basic)</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Gemini API Integration</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Prompt Engineering</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Databases</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">SQL</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">MySQL (Basic)</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Core Concepts</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">OOP</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Data Structures &amp; Algorithms (Basic)</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Debugging</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-accent-soft">Tools &amp; Process</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Git</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">GitHub</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">VS Code</span>
+              <span class="rounded-full border border-accent-soft/15 bg-surface px-3.5 py-1.5 text-sm text-on-surface">Jupyter Lab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Education -->
+    <section id="achievements" aria-label="Achievements, certifications and education" data-reveal class="mx-auto max-w-6xl px-6 lg:px-8 py-20 border-t border-accent-soft/10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl text-on-surface mb-8">Achievements &amp; Certifications</h2>
+          <div class="space-y-8 border-l border-accent-soft/15 pl-6">
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs text-accent-soft">In progress</span>
+              <h3 class="text-lg font-semibold text-on-surface">AI Web Development · NIIT Foundation</h3>
+              <p class="text-sm text-on-surface-muted leading-relaxed">
+                Currently pursuing the AI Web Development course.
+              </p>
+            </div>
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs text-on-surface-muted">Completed</span>
+              <h3 class="text-lg font-semibold text-on-surface">MKCL Foundation AI Course</h3>
+              <p class="text-sm text-on-surface-muted leading-relaxed">
+                Completed the foundation course in artificial intelligence.
+              </p>
+            </div>
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs text-on-surface-muted">Workshop</span>
+              <h3 class="text-lg font-semibold text-on-surface">Co-organizer · &ldquo;AI – The Great Leveler&rdquo;</h3>
+              <p class="text-sm text-on-surface-muted leading-relaxed">
+                Co-organized an AI workshop for undergraduate students; developed the outreach materials and workshop content.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl text-on-surface mb-8">Education</h2>
+          <div class="space-y-8 border-l border-accent-soft/15 pl-6">
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs text-accent-soft">Third Year</span>
+              <h3 class="text-lg font-semibold text-on-surface">B.Sc. in Information Technology</h3>
+              <p class="text-sm text-on-surface-muted leading-relaxed">
+                University of Mumbai · Pune Vidyarthi Griha&#39;s College of Science and Technology, Ghatkopar, Mumbai. CGPA: 7.97.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title" data-reveal class="mx-auto max-w-6xl px-6 lg:px-8 py-20 border-t border-accent-soft/10">
+      <div class="rounded-2xl border border-accent-soft/15 bg-surface p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-lg">
+          <h2 id="contact-title" class="font-display text-3xl sm:text-4xl text-on-surface">Let&#39;s build something thoughtful.</h2>
+          <p class="text-sm sm:text-base text-on-surface-muted">
+            Open to Python, data analyst and backend internships. Based in Mumbai, India.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="mailto:sneha103p@gmail.com" class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ground hover:bg-accent-soft transition-colors">
+            Send an Email
+          </a>
+          <a href="https://www.linkedin.com/in/sneha-pandey-532206393" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-accent-soft/25 px-6 py-3 text-sm font-semibold text-on-surface hover:border-accent-soft/60 transition-colors">
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <footer class="relative z-10 mx-auto max-w-6xl px-6 lg:px-8 py-10 border-t border-accent-soft/10 font-mono text-xs text-on-surface-muted">
+      &copy; 2026 Sneha Pandey
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

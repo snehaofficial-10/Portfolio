@@ -1,0 +1,98 @@
+/*
+ * styles.css — all custom CSS for the portfolio (Obsidian & Violet).
+ * Tailwind (loaded from the CDN) handles utility classes; this file holds
+ * the glows, auras, focus rings, transitions and motion rules.
+ */
+
+/* ---------- Original design pieces (unchanged) ---------- */
+.violet-aura {
+  background: radial-gradient(circle at 50% 44%, rgba(157, 107, 255, 0.16) 0%, rgba(157, 107, 255, 0.04) 38%, transparent 68%);
+}
+.violet-hero-aura {
+  background: radial-gradient(circle at 74% 38%, rgba(157, 107, 255, 0.16) 0%, rgba(157, 107, 255, 0.04) 40%, transparent 70%);
+}
+.portrait-glow {
+  box-shadow: 0 0 56px -10px rgba(157, 107, 255, 0.34), inset 0 0 0 1px rgba(196, 167, 255, 0.35);
+}
+.portrait-glow-lg {
+  box-shadow: 0 0 64px -12px rgba(157, 107, 255, 0.34), inset 0 0 0 1px rgba(196, 167, 255, 0.35);
+}
+
+/* ---------- Full-height screens (works with mobile browser bars) ---------- */
+.full-screen {
+  min-height: 100vh;   /* fallback */
+  min-height: 100svh;  /* small viewport height: ignores collapsing URL bar */
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 2px solid #C4A7FF;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  background: #9D6BFF;
+  color: #0B0713;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Tap targets of at least 44x44 px on touch screens (desktop look is unchanged) */
+@media (pointer: coarse) {
+  .tap { min-width: 44px; min-height: 44px; }
+}
+
+/* ---------- Mobile menu ---------- */
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.mobile-menu > div { overflow: hidden; }
+.mobile-menu.is-open { grid-template-rows: 1fr; }
+
+/* ---------- Intro → home transition ---------- */
+.intro-leave {
+  opacity: 0;
+  transform: scale(1.03);
+  filter: blur(6px);
+  transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+}
+.page-enter { animation: pageEnter 0.8s ease both; }
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Calm motion (turned off for reduced-motion users) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.orbit-spin { animation: orbitSpin 90s linear infinite; transform-origin: center; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+.portrait-float { animation: portraitFloat 7s ease-in-out infinite; }
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .orbit-spin, .portrait-float, .page-enter { animation: none; }
+  .intro-leave { transition: none; filter: none; transform: none; }
+  .mobile-menu { transition: none; }
+  html { scroll-behavior: auto !important; }
+}
